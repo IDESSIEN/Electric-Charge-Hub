@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "EV Charging Station"
+version = "1.0.0"
+id = "artifacts/ev-charging"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22527
+
+[services.development]
+run = "pnpm --filter @workspace/ev-charging run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ev-charging", "run", "build" ]
+publicDir = "artifacts/ev-charging/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22527"
+BASE_PATH = "/"
